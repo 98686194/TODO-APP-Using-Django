@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>To-Do App Home</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+      text-align: center;
+      color: #222;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: flex-end;
+      padding: 20px;
+    }
+
+    .navbar a {
+      margin: 0 10px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      background: #007BFF;
+      padding: 8px 15px;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    .navbar a:hover {
+      background: #0056b3;
+    }
+
+    .hero {
+      margin-top: 40px;
+    }
+
+    /* Themed gradient heading */
+    h1 {
+      margin-top: 30px;
+      font-size: 65px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #ff758c, #ff7eb3, #89f7fe, #66a6ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glow 3s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0px 0px 8px rgba(255,255,255,0.3); }
+      to   { text-shadow: 0px 0px 15px rgba(255,255,255,0.6); }
+    }
+
+    /* Emoji stays natural (no gradient) */
+    h1 .emoji {
+      -webkit-background-clip: unset !important;
+      -webkit-text-fill-color: initial !important;
+      text-shadow: none !important;
+      color: #000 !important;
+    }
+
+    .cartoon {
+      position: relative;
+      width: 360px;
+      margin: 20px auto;
+    }
+
+    /* Amazing Plan Sheet */
+    .seat {
+      width: 340px;
+      background: linear-gradient(135deg, #fff6a9, #fbc2eb, #a6c0fe);
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      margin: 0 auto;
+      padding: 25px;
+      text-align: left;
+      font-size: 18px;
+      line-height: 1.8;
+      font-weight: 500;
+      animation: float 3s ease-in-out infinite;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .seat:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+    }
+
+    .seat strong {
+      font-size: 22px;
+      color: #333;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <div class="navbar">
+    <a href="{% url 'login' %}">Login</a>
+    <a href="{% url 'register' %}">Register</a>
+  </div>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <h1>Welcome to Your To-Do App <span class="emoji">🎯</span></h1>
+    <div class="cartoon">
+      <div class="seat">
+        <strong>Today's Plan:</strong>
+        🍳 Breakfast at 8:00 AM<br>
+        📚 Study Django at 10:00 AM<br>
+        💻 Work on project at 2:00 PM<br>
+        💪 Workout at 6:00 PM<br>
+        📖 Read book at 9:00 PM<br>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
+
+
+
